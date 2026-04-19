@@ -157,6 +157,7 @@ The icon list is large and changes over time, so it is maintained in the docs in
 If you want a new icon or spot a bug:
 
 - Open an issue on GitHub
-- Join the Discord server [![Discord Server](https://api.weblutions.com/discord/invite/ktVdQYrtXF)](https://discord.gg/ktVdQYrtXF)
+- Join the Discord server
+- [![Discord Server](https://api.weblutions.com/discord/invite/ktVdQYrtXF)](https://discord.gg/ktVdQYrtXF)
 
 For icon additions, consistency matters more than speed. Please open an issue with the requested brand or technology instead of submitting logo files directly.
