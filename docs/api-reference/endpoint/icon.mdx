@@ -1,0 +1,19 @@
+---
+title: "Logo Icons"
+api: "GET https://icon.mzrdev.com/icon"
+description: "API Reference for individual logos and icons."
+---
+
+## Logo Icons Endpoint
+
+### Query Parameters
+
+<ParamField query="name" type="string" required>
+  Icon name (e.g., `React-Dark`, `Python-Light`).
+</ParamField>
+
+### Response
+
+<ResponseField name="SVG" type="image/svg+xml">
+  Returns the raw SVG of the icon.
+</ResponseField>

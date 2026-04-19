@@ -1,0 +1,41 @@
+---
+title: "Typing Animation"
+api: "GET https://icon.mzrdev.com/typing"
+description: "Generate a typing effect animation SVG."
+---
+
+### Query Parameters
+
+<ParamField query="text" type="string">
+  Semicolon-separated lines to type. Use `:` for persistent prefix.
+</ParamField>
+
+<ParamField query="font" type="string" default="Nunito">
+  Font family: `Nunito` or `Fira Code`.
+</ParamField>
+
+<ParamField query="fontSize" type="number" default="52">
+  Font size in pixels.
+</ParamField>
+
+<ParamField query="color" type="string">
+  Text color (hex). Overrides gradient.
+</ParamField>
+
+<ParamField query="align" type="string" default="left">
+  Text alignment: `left` or `center`.
+</ParamField>
+
+<ParamField query="speed" type="number" default="85">
+  Typing speed (ms per char).
+</ParamField>
+
+<ParamField query="background" type="string" default="transparent">
+  Background color (hex).
+</ParamField>
+
+### Response
+
+<ResponseField name="SVG" type="image/svg+xml">
+  Returns an animated SVG with the typing effect.
+</ResponseField>

@@ -1,0 +1,22 @@
+MZR Icons
+
+Homepage: https://icons.mzrdev.com
+Documentation: https://icons.mzrdev.com/docs
+API Reference: https://icons.mzrdev.com/docs/api-reference/introduction
+Supported Icons: https://icons.mzrdev.com/docs/supported-icons
+
+Primary API base:
+https://icon.mzrdev.com
+
+Important endpoints:
+- /trophy
+- /stats
+- /snk
+- /typing
+- /badge
+- /icon
+- /social
+- /icons/:name
+
+Repository:
+https://github.com/MZRCode/mzr-icons

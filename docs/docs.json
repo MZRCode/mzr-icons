@@ -1,0 +1,102 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "MZR Icons",
+  "theme": "mint",
+  "colors": {
+    "primary": "#3B82F6",
+    "light": "#60A5FA",
+    "dark": "#1D4ED8"
+  },
+  "favicon": "/logo/favicon.ico",
+  "logo": {
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "features"
+            ]
+          },
+          {
+            "group": "Core Components",
+            "pages": [
+              "components/trophies",
+              "components/streaks",
+              "components/logo-icons",
+              "components/snakes",
+              "components/typing",
+              "components/badges"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "supported-icons",
+              "support-and-community"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "API Introduction",
+            "pages": [
+              "api-reference/introduction"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/endpoint/trophy",
+              "api-reference/endpoint/stats",
+              "api-reference/endpoint/snk",
+              "api-reference/endpoint/typing",
+              "api-reference/endpoint/badge",
+              "api-reference/endpoint/icon",
+              "api-reference/endpoint/social"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "server": "https://icon.mzrdev.com",
+    "auth": {
+      "method": "none"
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "https://discord.gg/ktVdQYrtXF"
+      }
+    ],
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/MZRCode/mzr-icons"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/MZRCode/mzr-icons",
+      "discord": "https://discord.gg/ktVdQYrtXF"
+    }
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://icons.mzrdev.com/docs"
+    }
+  }
+}

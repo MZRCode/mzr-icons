@@ -1,0 +1,103 @@
+---
+title: GitHub Trophies
+description: "Showcase your GitHub achievements with dynamic trophies."
+---
+
+## Overview
+
+GitHub Trophies allows you to display your contributions, stars, repositories, and more as a beautiful trophy cabinet. It automatically calculates your ranks and renders them as SVGs.
+
+## Visual Examples
+
+### Theme Comparison
+Select a theme to see how the trophy cabinet adapts to different profile styles.
+
+<Tabs>
+  <Tab title="Dark Theme">
+    ```markdown
+    ![](https://icon.mzrdev.com/trophy?username=MZRCode&theme=dark)
+    ```
+    <Frame>
+      <img src="https://icon.mzrdev.com/trophy?username=MZRCode&theme=dark" alt="Dark Theme" />
+    </Frame>
+  </Tab>
+  <Tab title="Light Theme">
+    ```markdown
+    ![](https://icon.mzrdev.com/trophy?username=MZRCode&theme=light)
+    ```
+    <Frame>
+      <img src="https://icon.mzrdev.com/trophy?username=MZRCode&theme=light" alt="Light Theme" />
+    </Frame>
+  </Tab>
+</Tabs>
+
+### Layout Customization
+You can adjust the number of columns and hide descriptions for a more compact look.
+
+<Tabs>
+  <Tab title="Compact (4 Columns)">
+    ```markdown
+    ![](https://icon.mzrdev.com/trophy?username=MZRCode&columns=4&description=false)
+    ```
+    <Frame>
+      <img src="https://icon.mzrdev.com/trophy?username=MZRCode&columns=4&description=false" alt="Compact Layout" />
+    </Frame>
+  </Tab>
+  <Tab title="Transparent (Default)">
+    ```markdown
+    ![](https://icon.mzrdev.com/trophy?username=MZRCode)
+    ```
+    <Frame>
+      <img src="https://icon.mzrdev.com/trophy?username=MZRCode" alt="Transparent Layout" />
+    </Frame>
+  </Tab>
+  <Tab title="Background">
+    ```markdown
+    ![](https://icon.mzrdev.com/trophy?username=MZRCode&noBackground=false)
+    ```
+    <Frame>
+      <img src="https://icon.mzrdev.com/trophy?username=MZRCode&noBackground=false" alt="Background Layout" />
+    </Frame>
+  </Tab>
+</Tabs>
+
+## Customization Options
+
+### Layout Options
+
+| Parameter | Description | Default |
+| :--- | :--- | :--- |
+| `columns` | Number of columns in the cabinet | `3` |
+| `gap` | Gap between trophies in pixels | `16` |
+| `padding` | Padding around the cabinet | `24` |
+| `cardWidth` | Width of each individual trophy card | `110` |
+| `cardHeight` | Height of each individual trophy card | `150` |
+
+### Visibility Options
+
+| Parameter | Description | Default |
+| :--- | :--- | :--- |
+| `hide` | Comma-separated list of metrics to hide | `none` |
+| `items` | Comma-separated list of metrics to show | `all` |
+| `description` | Toggle visibility of card descriptions | `true` |
+| `title` | Set a custom title or set to `false` to hide | `GitHub Trophies` |
+| `watermark` | Toggle the "by mzr-icons" watermark | `true` |
+
+### Sponsor Fallback
+The `sponsor` parameter enables a special card that encourages users to sponsor you if they aren't already doing so.
+
+```markdown
+![](https://icon.mzrdev.com/trophy?username=MZRCode&sponsor=true)
+```
+<Frame>
+  <img src="https://icon.mzrdev.com/trophy?username=MZRCode&sponsor=true" alt="Sponsor Trophy" />
+</Frame>
+
+## Themes and Styling
+
+| Parameter | Description |
+| :--- | :--- |
+| `theme` | `light` or `dark` |
+| `noBackground` | Set to `true` to remove the cabinet background. |
+| `backgroundStart` | Hex code for custom background gradient start. |
+| `backgroundEnd` | Hex code for custom background gradient end. |

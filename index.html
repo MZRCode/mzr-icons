@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MZR Icons - Dynamic SVG Tools for GitHub Profiles</title>
+  <meta name="description"
+    content="Beautiful trophies, streak cards, typing animations, contribution snakes, icon badges and raw SVG logos for your GitHub profile. Simple URL-based API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="./docs/logo/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./docs/logo/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./docs/logo/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./docs/logo/favicon-16x16.png">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+
+    :root {
+      --bg: #09090b;
+      --text: #e4e4e7;
+      --text-heading: #fafafa;
+      --text-muted: #a1a1aa;
+      --text-faint: #71717a;
+      --text-dimmed: #52525b;
+      --border: rgba(255, 255, 255, .06);
+      --border-card: rgba(255, 255, 255, .07);
+      --card-bg: rgba(255, 255, 255, .03);
+      --card-hover-border: rgba(99, 102, 241, .25);
+      --card-hover-shadow: rgba(99, 102, 241, .06);
+      --nav-hover-bg: rgba(255, 255, 255, .06);
+      --url-bg: rgba(255, 255, 255, .02);
+      --url-border: rgba(255, 255, 255, .05);
+      --accent: #818cf8;
+      --accent-soft: #a5b4fc;
+      --accent-bg: rgba(99, 102, 241, .1);
+      --accent-border: rgba(99, 102, 241, .2);
+      --cta-bg: rgba(99, 102, 241, .15);
+      --cta-border: rgba(99, 102, 241, .25);
+      --cta-hover-bg: rgba(99, 102, 241, .25);
+      --cta-hover-text: #c7d2fe;
+      --btn-secondary-bg: #fafafa;
+      --btn-secondary-border: #fafafa;
+      --btn-secondary-text: #09090b;
+      --btn-secondary-hover-bg: #e4e4e7;
+      --feature-icon-bg: rgba(99, 102, 241, .1);
+      --ambient-1: rgba(99, 102, 241, .15);
+      --ambient-2: rgba(168, 85, 247, .1);
+    }
+
+    html.light {
+      --bg: #ffffff;
+      --text: #3f3f46;
+      --text-heading: #18181b;
+      --text-muted: #71717a;
+      --text-faint: #a1a1aa;
+      --text-dimmed: #a1a1aa;
+      --border: rgba(0, 0, 0, .08);
+      --border-card: rgba(0, 0, 0, .1);
+      --card-bg: rgba(0, 0, 0, .02);
+      --card-hover-border: rgba(99, 102, 241, .35);
+      --card-hover-shadow: rgba(99, 102, 241, .08);
+      --nav-hover-bg: rgba(0, 0, 0, .05);
+      --url-bg: rgba(0, 0, 0, .03);
+      --url-border: rgba(0, 0, 0, .08);
+      --accent: #6366f1;
+      --accent-soft: #6366f1;
+      --accent-bg: rgba(99, 102, 241, .08);
+      --accent-border: rgba(99, 102, 241, .2);
+      --cta-bg: rgba(99, 102, 241, .1);
+      --cta-border: rgba(99, 102, 241, .2);
+      --cta-hover-bg: rgba(99, 102, 241, .2);
+      --cta-hover-text: #4f46e5;
+      --btn-secondary-bg: #18181b;
+      --btn-secondary-border: #18181b;
+      --btn-secondary-text: #fafafa;
+      --btn-secondary-hover-bg: #27272a;
+      --feature-icon-bg: rgba(99, 102, 241, .08);
+      --ambient-1: rgba(99, 102, 241, .06);
+      --ambient-2: rgba(168, 85, 247, .04);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient::before {
+      content: '';
+      position: absolute;
+      width: 900px;
+      height: 900px;
+      top: -300px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, var(--ambient-1) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite alternate;
+    }
+
+    .ambient::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      bottom: -200px;
+      right: -100px;
+      background: radial-gradient(circle, var(--ambient-2) 0%, transparent 70%);
+      animation: pulse 10s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: .6;
+        transform: translateX(-50%) scale(1);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.15);
+      }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo img {
+      height: 32px;
+      width: auto;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: color .2s, background .2s;
+    }
+
+    nav a:hover {
+      color: var(--text-heading);
+      background: var(--nav-hover-bg);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cta-bg) !important;
+      color: var(--accent-soft) !important;
+      border: 1px solid var(--cta-border);
+      margin-left: 8px;
+    }
+
+    .nav-cta:hover {
+      background: var(--cta-hover-bg) !important;
+      color: var(--cta-hover-text) !important;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 0 60px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-soft);
+      animation: fadeUp .6s ease-out both;
+    }
+
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(129, 140, 248, .6);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .3;
+      }
+    }
+
+    .hero h1 {
+      margin-top: 28px;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: var(--text-heading);
+      animation: fadeUp .6s ease-out .1s both;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      margin-top: 24px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeUp .6s ease-out .2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 40px;
+      animation: fadeUp .6s ease-out .3s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(99, 102, 241, .3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 32px rgba(99, 102, 241, .45);
+    }
+
+    .btn-secondary {
+      background: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      border: 1px solid var(--btn-secondary-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--btn-secondary-hover-bg);
+      color: var(--btn-secondary-text);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .showcase {
+      padding: 80px 0 80px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .showcase-grid .widget-card:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .widget-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+
+    .widget-card:hover {
+      border-color: var(--card-hover-border);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px var(--card-hover-shadow);
+    }
+
+    .widget-url {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--url-border);
+      background: var(--url-bg);
+    }
+
+    .widget-dots {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .widget-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .widget-dots i:nth-child(1) {
+      background: #ef4444;
+    }
+
+    .widget-dots i:nth-child(2) {
+      background: #eab308;
+    }
+
+    .widget-dots i:nth-child(3) {
+      background: #22c55e;
+    }
+
+    .widget-url code {
+      flex: 1;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--text-dimmed);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-dimmed);
+      padding: 4px;
+      border-radius: 6px;
+      transition: color .2s, background .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .copy-btn:hover {
+      color: var(--text-muted);
+      background: var(--nav-hover-bg);
+    }
+
+    .copy-btn .icon-check {
+      display: none;
+    }
+
+    .copy-btn.copied .icon-copy {
+      display: none;
+    }
+
+    .copy-btn.copied .icon-check {
+      display: block;
+      color: #22c55e;
+    }
+
+    .widget-body {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100px;
+    }
+
+    .widget-body img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .features {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-heading);
+      letter-spacing: -0.03em;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 56px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 32px 28px;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--card-hover-border);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px var(--card-hover-shadow);
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--feature-icon-bg);
+      flex-shrink: 0;
+    }
+
+    .feature-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-faint);
+      margin-top: 4px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 100px 0;
+    }
+
+    .cta h2 {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text-heading);
+      letter-spacing: -0.03em;
+    }
+
+    .cta p {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-top: 16px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta .hero-actions {
+      margin-top: 36px;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-dimmed);
+    }
+
+    footer a {
+      color: var(--text-faint);
+      transition: color .2s;
+    }
+
+    footer a:hover {
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 60px 0 40px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease-out, transform .6s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color .2s, background .2s;
+      margin-left: 4px;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text-heading);
+      background: var(--nav-hover-bg);
+    }
+
+    .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    html.light .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    html.light .theme-toggle .icon-sun {
+      display: block;
+    }
+
+    .logo-light {
+      display: none;
+    }
+
+    html.light .logo-dark {
+      display: none;
+    }
+
+    html.light .logo-light {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient"></div>
+
+  <div class="wrapper">
+
+    <header>
+      <a href="/" class="logo">
+        <img src="./.github/text-logo.png" alt="MZR Icons" class="logo-dark" />
+        <img src="./.github/text-logo-light.png" alt="MZR Icons" class="logo-light" />
+      </a>
+      <nav>
+        <a href="/docs">Docs</a>
+        <a href="/docs/quickstart">Quickstart</a>
+        <a href="/docs/supported-icons">Icons</a>
+        <a href="/docs/api-reference/introduction">API</a>
+        <a href="https://github.com/MZRCode/mzr-icons" class="nav-cta">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+          </svg>
+          MZRCode/mzr-icons
+        </a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <div class="badge"><i class="dot"></i> Open-source & free</div>
+        <h1>Beautiful <span>profile widgets</span> for GitHub.</h1>
+        <p>
+          Add trophies, streak cards, typing animations, contribution snakes,
+          icon badges, and SVG logos to your profile with a single URL.
+        </p>
+        <div class="hero-actions">
+          <a href="/docs" class="btn btn-primary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />
+            </svg>
+            Read the Docs
+          </a>
+          <a href="/docs/quickstart" class="btn btn-secondary">
+            Get Started →
+          </a>
+        </div>
+      </section>
+
+      <section class="showcase reveal">
+        <div class="section-label">Live Previews</div>
+        <h2 class="section-title">6 widgets, each a single URL.</h2>
+        <div class="showcase-grid">
+
+          <div class="widget-card">
+            <div class="widget-url">
+              <div class="widget-dots"><i></i><i></i><i></i></div>
+              <code>icon.mzrdev.com/trophy?username=MZRCode&theme=dark</code>
+              <button class="copy-btn" data-url="https://icon.mzrdev.com/trophy?username=MZRCode&theme=dark"
+                aria-label="Copy URL">
+                <svg class="icon-copy" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+                <svg class="icon-check" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="widget-body">
+              <img src="https://icon.mzrdev.com/trophy?username=MZRCode&theme=dark" alt="Trophy cabinet" />
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-url">
+              <div class="widget-dots"><i></i><i></i><i></i></div>
+              <code>icon.mzrdev.com/stats?username=MZRCode&theme=dark&no_bg=true</code>
+              <button class="copy-btn" data-url="https://icon.mzrdev.com/stats?username=MZRCode&theme=dark&no_bg=true"
+                aria-label="Copy URL">
+                <svg class="icon-copy" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+                <svg class="icon-check" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="widget-body">
+              <img src="https://icon.mzrdev.com/stats?username=MZRCode&theme=dark&no_bg=true" alt="Streak stats" />
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-url">
+              <div class="widget-dots"><i></i><i></i><i></i></div>
+              <code>icon.mzrdev.com/readme-typing-svg?text=Profile%20:widgets;SVGs</code>
+              <button class="copy-btn" data-url="https://icon.mzrdev.com/readme-typing-svg?text=Profile%20:widgets;SVGs"
+                aria-label="Copy URL">
+                <svg class="icon-copy" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+                <svg class="icon-check" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="widget-body">
+              <img src="https://icon.mzrdev.com/readme-typing-svg?text=Profile%20:widgets;SVGs&height=82"
+                alt="Typing animation" />
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-url">
+              <div class="widget-dots"><i></i><i></i><i></i></div>
+              <code>icon.mzrdev.com/snk?username=MZRCode&palette=github-dark</code>
+              <button class="copy-btn" data-url="https://icon.mzrdev.com/snk?username=MZRCode&palette=github-dark"
+                aria-label="Copy URL">
+                <svg class="icon-copy" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+                <svg class="icon-check" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="widget-body">
+              <img
+                src="https://icon.mzrdev.com/snk?username=MZRCode&palette=github-dark&color_bar_by_eaten=true&show_score=true&speed=1"
+                alt="Contribution snake" />
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-url">
+              <div class="widget-dots"><i></i><i></i><i></i></div>
+              <code>icon.mzrdev.com/badge?icon=TypeScript</code>
+              <button class="copy-btn" data-url="https://icon.mzrdev.com/badge?icon=TypeScript" aria-label="Copy URL">
+                <svg class="icon-copy" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+                <svg class="icon-check" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="widget-body">
+              <img src="https://icon.mzrdev.com/badge?icon=TypeScript" alt="TypeScript badge" />
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-url">
+              <div class="widget-dots"><i></i><i></i><i></i></div>
+              <code>icon.mzrdev.com/icons/React-Dark</code>
+              <button class="copy-btn" data-url="https://icon.mzrdev.com/icons/React-Dark" aria-label="Copy URL">
+                <svg class="icon-copy" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+                <svg class="icon-check" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="widget-body">
+              <img src="https://icon.mzrdev.com/icons/React-Dark" alt="React icon" style="width:120px;height:120px" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats reveal">
+        <div class="stat">
+          <div class="stat-value">400+</div>
+          <div class="stat-label">Supported Icons</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">6</div>
+          <div class="stat-label">Widget Types</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">0</div>
+          <div class="stat-label">Config Required</div>
+        </div>
+      </section>
+
+      <section class="features reveal">
+        <div class="section-label">Why MZR Icons</div>
+        <h2 class="section-title">Everything you need, nothing you don't.</h2>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon"><svg width="22" height="22" fill="none" stroke="#818cf8" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
+                </svg></div>
+              <h3>Simple URLs</h3>
+            </div>
+            <p>No packages, no config, no client setup. Copy an image URL and paste it into your README.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon"><svg width="22" height="22" fill="none" stroke="#818cf8" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                </svg></div>
+              <h3>400+ Icons</h3>
+            </div>
+            <p>Browse supported technologies and use raw SVG logo variants directly from the icon endpoint.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon"><svg width="22" height="22" fill="none" stroke="#818cf8" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M6 9H4.5a2.5 2.5 0 010-5C7 4 6 9 6 9z" />
+                  <path d="M18 9h1.5a2.5 2.5 0 000-5C17 4 18 9 18 9z" />
+                  <path d="M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                  <path d="M18 2H6v7a6 6 0 1012 0V2z" />
+                </svg></div>
+              <h3>GitHub Trophies</h3>
+            </div>
+            <p>Showcase your GitHub stats with beautiful, tiered trophy cards that update in real-time.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon"><svg width="22" height="22" fill="none" stroke="#818cf8" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path
+                    d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.07-2.14 0-5.5 3-7 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.15.5-2.5 1.5-3.5l1 1z" />
+                </svg></div>
+              <h3>Streak Cards</h3>
+            </div>
+            <p>Display your contribution streaks with fully customizable color themes and layouts.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon"><svg width="22" height="22" fill="none" stroke="#818cf8" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg></div>
+              <h3>Typing SVGs</h3>
+            </div>
+            <p>Add animated typing effects to your profile with custom fonts, colors, and texts.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-header">
+              <div class="feature-icon"><svg width="22" height="22" fill="none" stroke="#818cf8" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+                </svg></div>
+              <h3>Full Docs</h3>
+            </div>
+            <p>Comprehensive documentation with interactive examples and quick-copy snippets.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta reveal">
+        <h2>Ready to level up your profile?</h2>
+        <p>Start using MZR Icons in under a minute. Just paste a URL.</p>
+        <div class="hero-actions">
+          <a href="/docs/quickstart" class="btn btn-primary">Get Started Free</a>
+          <a href="https://github.com/MZRCode/mzr-icons" class="btn btn-secondary">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            Star on GitHub
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 MZR Icons</p>
+      <div class="footer-links">
+        <a href="/docs/features">Features</a>
+        <a href="/docs/supported-icons">Icons</a>
+        <a href="https://discord.gg/ktVdQYrtXF">Discord</a>
+        <a href="https://github.com/MZRCode/mzr-icons">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const url = btn.dataset.url;
+
+        try {
+          await navigator.clipboard.writeText(url);
+
+          btn.classList.add('copied');
+          setTimeout(() => btn.classList.remove('copied'), 2500);
+        } catch (e) {
+          console.error('Copy failed', e);
+        }
+      });
+    });
+
+    const toggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme');
+
+    function updateWidgetThemes(isLight) {
+      document.querySelectorAll('.widget-card').forEach(card => {
+        const img = card.querySelector('img');
+        const code = card.querySelector('code');
+        const copyBtn = card.querySelector('.copy-btn');
+
+        if (img && code && copyBtn) {
+          if (isLight) {
+            img.src = img.src.replace('theme=dark', 'theme=light').replace('github-dark', 'github-light').replace('React-Dark', 'React-Light');
+            code.innerText = code.innerText.replace('theme=dark', 'theme=light').replace('github-dark', 'github-light').replace('React-Dark', 'React-Light');
+            copyBtn.dataset.url = copyBtn.dataset.url.replace('theme=dark', 'theme=light').replace('github-dark', 'github-light').replace('React-Dark', 'React-Light');
+          } else {
+            img.src = img.src.replace('theme=light', 'theme=dark').replace('github-light', 'github-dark').replace('React-Light', 'React-Dark');
+            code.innerText = code.innerText.replace('theme=light', 'theme=dark').replace('github-light', 'github-dark').replace('React-Light', 'React-Dark');
+            copyBtn.dataset.url = copyBtn.dataset.url.replace('theme=light', 'theme=dark').replace('github-light', 'github-dark').replace('React-Light', 'React-Dark');
+          };
+        };
+      });
+    }
+
+    if (saved === 'light') {
+      html.classList.add('light');
+
+      updateWidgetThemes(true);
+    };
+
+    toggle.addEventListener('click', () => {
+      const isLight = html.classList.toggle('light');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+      updateWidgetThemes(isLight);
+    });
+  </script>
+</body>
+
+</html>

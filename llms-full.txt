@@ -1,0 +1,39 @@
+MZR Icons
+
+MZR Icons is a public SVG generation toolkit focused on GitHub profile enhancement.
+It provides image endpoints that can be embedded directly in GitHub README files,
+portfolio pages, and markdown-based resumes.
+
+Canonical docs:
+- https://icons.mzrdev.com/docs
+- https://icons.mzrdev.com/docs/quickstart
+- https://icons.mzrdev.com/docs/features
+- https://icons.mzrdev.com/docs/supported-icons
+- https://icons.mzrdev.com/docs/api-reference/introduction
+
+Core capabilities:
+- GitHub trophies
+- GitHub stats and streak cards
+- Contribution snake animations
+- Typing animation SVGs
+- Icon and text badges
+- Raw SVG icon serving
+
+Primary API base URL:
+https://icon.mzrdev.com
+
+Key endpoints:
+- https://icon.mzrdev.com/trophy?username=MZRCode
+- https://icon.mzrdev.com/stats?username=MZRCode
+- https://icon.mzrdev.com/snk?username=MZRCode
+- https://icon.mzrdev.com/typing?text=Hello+World
+- https://icon.mzrdev.com/badge?icon=TypeScript
+- https://icon.mzrdev.com/icons/React-Dark
+
+Usage guidance:
+- Use the docs for parameters and examples.
+- Use the supported icons page to discover valid icon names.
+- Prefer direct endpoint URLs for embeds.
+
+Project repository:
+https://github.com/MZRCode/mzr-icons
