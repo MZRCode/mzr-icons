@@ -1,0 +1,40 @@
+name: 🎨 Suggest a Widget
+description: Suggest a new widget type or a layout improvement.
+title: "[WIDGET]: <name>"
+labels: ["enhancement", "widget suggestion"]
+body:
+  - type: input
+    id: widget-name
+    attributes:
+      label: Widget Name/Concept
+      description: What should this widget be called or what should it display?
+      placeholder: e.g. GitHub Stats Card, Activity Timeline, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the widget
+      description: What information should it show? How should it look?
+      placeholder: It should show my top languages from GitHub in a circular chart...
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use Case
+      description: Why would users want this widget?
+    validations:
+      required: false
+  - type: textarea
+    id: design-ideas
+    attributes:
+      label: Design Ideas / Mockups
+      description: If you have a design in mind, feel free to describe it or attach an image.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Check before suggesting
+      options:
+        - label: I have checked the existing widgets and this is a new concept.
+          required: true

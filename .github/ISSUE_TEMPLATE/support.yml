@@ -1,0 +1,26 @@
+name: 🛠️ Support Request
+description: Need help using the icons or the API? Ask here!
+title: "[SUPPORT]: <title>"
+labels: ["question"]
+body:
+  - type: textarea
+    id: what-is-the-problem
+    attributes:
+      label: What are you trying to achieve?
+      description: Describe what you're trying to do and where you're getting stuck.
+      placeholder: I'm trying to use the icon in my README but...
+    validations:
+      required: true
+  - type: textarea
+    id: code-snippet
+    attributes:
+      label: Code Snippet
+      description: Show us the code you're using.
+      placeholder: <img src="https://icon.mzrdev.com/..." />
+    validations:
+      required: false
+  - type: textarea
+    id: additional-info
+    attributes:
+      label: Additional Information
+      description: Any other details that might help us help you.

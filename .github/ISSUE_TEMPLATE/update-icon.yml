@@ -1,0 +1,31 @@
+name: 🔄 Update an Icon
+description: Notify us if an icon is outdated or needs to be refreshed.
+title: "[UPDATE]: <name>"
+labels: ["enhancement", "icon update"]
+body:
+  - type: input
+    id: icon-name
+    attributes:
+      label: Icon Name
+      description: Which icon needs an update?
+      placeholder: e.g. Twitter (X), etc.
+    validations:
+      required: true
+  - type: textarea
+    id: what-changed
+    attributes:
+      label: What has changed?
+      description: Did the brand change its logo? Is the current one low quality?
+    validations:
+      required: true
+  - type: input
+    id: official-announcement
+    attributes:
+      label: Official Announcement/Source
+      description: Link to the brand's new logo or official announcement.
+      placeholder: https://...
+  - type: textarea
+    id: reference-image
+    attributes:
+      label: New Logo / SVG
+      description: Please provide the new SVG or a high-quality image.

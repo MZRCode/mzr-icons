@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discussions
+    url: https://github.com/MZRCode/mzr-icons/discussions
+    about: Ask questions and share ideas with the community.
+  - name: 🌐 Official Website
+    url: https://icons.mzrdev.com
+    about: View the full icon collection and documentation.

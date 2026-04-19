@@ -1,0 +1,40 @@
+name: 🚀 Suggest an Icon
+description: Suggest a new icon to be added to the collection.
+title: "[ICON]: <name>"
+labels: ["icon suggestion"]
+body:
+  - type: input
+    id: icon-name
+    attributes:
+      label: Icon Name
+      description: The name of the brand or tool you'd like to see an icon for.
+      placeholder: e.g. Next.js, Tailwind CSS, etc.
+    validations:
+      required: true
+  - type: input
+    id: official-website
+    attributes:
+      label: Official Website/Source
+      description: Where can we find the official logo for this brand?
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why should we add this?
+      description: Is it a popular tool? Does it complete a specific category?
+    validations:
+      required: false
+  - type: textarea
+    id: reference-image
+    attributes:
+      label: Reference Image / SVG
+      description: If you have an SVG or a high-quality PNG, please drop it here or provide a link. SVG is highly preferred for accuracy.
+  - type: checkboxes
+    id: search
+    attributes:
+      label: Check before suggesting
+      options:
+        - label: I have checked that this icon doesn't already exist in the repository.
+          required: true

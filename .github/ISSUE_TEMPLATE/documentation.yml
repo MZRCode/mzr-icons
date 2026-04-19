@@ -1,0 +1,25 @@
+name: 📝 Documentation Issue
+description: Report a typo or missing information in the documentation.
+title: "[DOCS]: <title>"
+labels: ["documentation"]
+body:
+  - type: input
+    id: docs-page
+    attributes:
+      label: Documentation Page
+      description: Which page or section is this about?
+      placeholder: README.md or icons.mzrdev.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: issue-description
+    attributes:
+      label: What is the issue?
+      description: Describe the typo, missing info, or outdated content.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested-fix
+    attributes:
+      label: Suggested Fix
+      description: If you have a suggestion on how to fix it, please let us know!
